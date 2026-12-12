@@ -1,0 +1,25 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: deploykf-app-of-apps
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: deploykf-app-of-apps
+    app.kubernetes.io/part-of: deploykf
+spec:
+  project: default
+  source:
+    repoURL: "https://github.com/rostyslavivanov1-stack/devops-project-3.git"
+    targetRevision: "main"
+    path: "."
+    plugin:
+      name: deploykf
+      parameters:
+        - name: source_version
+          string: "0.1.5"
+        - name: values_files
+          array:
+            - "./values.yaml"
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: argocd

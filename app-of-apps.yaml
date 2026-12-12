@@ -7,19 +7,57 @@ metadata:
     app.kubernetes.io/name: deploykf-app-of-apps
     app.kubernetes.io/part-of: deploykf
 spec:
-  project: default
+  project: "default"
   source:
     repoURL: "https://github.com/rostyslavivanov1-stack/devops-project-3.git"
     targetRevision: "main"
     path: "."
     plugin:
-      name: deploykf
+      name: "deploykf"
       parameters:
-        - name: source_version
+        - name: "source_version"
           string: "0.1.5"
-        - name: values_files
+        - name: "values_files"
           array:
             - "./values.yaml"
+        - name: "values"
+          string: |
+            argocd:
+              namespace: argocd
+              project: default
+              source:
+                repo:
+                  url: "https://github.com/deployKF/deployKF.git"
+                  revision: "v0.1.5"
+                  path: "."
+
+            deploykf_dependencies:
+              istio:
+                charts:
+                  istioBase:
+                    repository: https://blob.istio.io/istio-release/charts
+                  istioDaemon:
+                    repository: https://blob.istio.io/istio-release/charts
+
+            deploykf_core:
+              deploykf_auth:
+                {}
+              deploykf_istio_gateway:
+                charts:
+                  istioGateway:
+                    repository: https://blob.istio.io/istio-release/charts
+
+            kubeflow_tools:
+              katib:
+                enabled: false
+              notebooks:
+                enabled: false
+              tensorboards:
+                enabled: false
+              training_operator:
+                enabled: false
+              pipelines:
+                enabled: true
   destination:
     server: "https://kubernetes.default.svc"
-    namespace: argocd
+    namespace: "argocd"

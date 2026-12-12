@@ -149,13 +149,13 @@ deploykf_core:
       ##     - echo "PASSWORD_STRING" | htpasswd -BinC 10 NULL | cut -d: -f2
       ##     - python -c 'import bcrypt; print(bcrypt.hashpw(b"PASSWORD_STRING", bcrypt.gensalt(10)).decode())'
       ##
-      #staticPasswords:
-      #  - email: "user1@example.com"
-      #    password:
-      #      value: "user1"
-      #  - email: "user2@example.com"
-      #    password:
-      #      value: "user2"
+      staticPasswords:
+        - email: "admin@example.com"
+          password:
+            value: "admin"
+        - email: "student@example.com"
+          password:
+            value: "admin"
 
       ## dex connectors
       ##  - dex connectors which allow bridging trust to external identity providers

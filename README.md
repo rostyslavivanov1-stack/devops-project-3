@@ -1,4 +1,4 @@
-# MLOps Pipeline на базі Kubernetes, Kubeflow, ArgoCD та deployKF
+# ML Ops Pipeline на базі Kubernetes, Kubeflow, ArgoCD та deployKF
 
 Практичний проєкт № 3 з дисципліни **«DevOps та основи Cloud-застосунків**
 
